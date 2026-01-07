@@ -1,0 +1,44 @@
+name: Linting
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-22.04
+
+    strategy:
+      matrix:
+        tool: [python, javascript, cpp, shell]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up environment
+        run: |
+          if [ "${{ matrix.tool }}" == "python" ]; then
+            pip install pylint flake8 black
+          elif [ "${{ matrix.tool }}" == "javascript" ]; then
+            npm install -g eslint prettier
+          elif [ "${{ matrix.tool }}" == "cpp" ]; then
+            sudo apt-get install -y clang-format clang-tidy
+          elif [ "${{ matrix.tool }}" == "shell" ]; then
+            sudo apt-get install -y shellcheck
+          fi
+
+      - name: Run linter
+        run: |
+          echo "Running ${{ matrix.tool }} linting - Add your implementation here"
+          # ./scripts/run_linters.sh ${{ matrix.tool }}
+
+      - name: Upload results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-results-${{ matrix.tool }}
+          path: lint-report-${{ matrix.tool }}.txt
+          retention-days: 5

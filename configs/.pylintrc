@@ -1,0 +1,19 @@
+# Pylint configuration for Python linting
+# Customize this file for your project needs
+
+[MESSAGES CONTROL]
+# Add message IDs to disable here
+disable=
+    C0111,  # missing-docstring
+    # Add more as needed
+
+[FORMAT]
+max-line-length=100
+indent-string='    '
+
+[BASIC]
+good-names=i,j,k,ex,_
+
+[DESIGN]
+max-args=7
+max-attributes=10

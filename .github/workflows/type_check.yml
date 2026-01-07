@@ -1,0 +1,38 @@
+name: Type Checking
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  type-check:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install mypy pylint
+          # Add your type checking dependencies here
+
+      - name: Run type checking
+        run: |
+          echo "Type checking workflow - Add your implementation here"
+          # Example: mypy --config-file configs/mypy.ini .
+
+      - name: Upload results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: type-check-results
+          path: type-check-report.txt
+          retention-days: 5
