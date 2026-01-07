@@ -3,6 +3,7 @@ name: Automated Code Review
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  workflow_call:
 
 jobs:
   auto-review:
